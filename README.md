@@ -3,16 +3,15 @@
 Automated UI tests for the SauceDemo e-commerce website using Playwright and JavaScript.
 
 ## What is tested
-- Login (valid, invalid, locked-out user)
-- Adding and removing products from the cart
-- Product sorting
-- Checkout flow, including missing-field validation
+- Login with a valid user
+- Login with a wrong password (error message shown)
+- Login with a locked-out user (error message shown)
+- Login with an empty username (error message shown)
 
 ## Tools used
 - Playwright
 - JavaScript (Node.js)
-- Page Object Model
-- GitHub Actions (CI)
+- GitHub Actions (tests run automatically on every push)
 
 ## How to run
 1. Install Node.js
@@ -23,4 +22,4 @@ Automated UI tests for the SauceDemo e-commerce website using Playwright and Jav
 6. View report: `npx playwright show-report`
 
 ## Test report
-(screenshot coming soon)
+![Test report](playwright-report.png)
