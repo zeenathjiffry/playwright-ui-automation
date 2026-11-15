@@ -19,7 +19,14 @@ Automated UI tests for the SauceDemo e-commerce website using Playwright and Jav
 ## Tools used
 - Playwright
 - JavaScript (Node.js)
+- Page Object Model (POM)
+- Test data stored in JSON
 - GitHub Actions (tests run automatically on every push)
+
+## Project structure
+- `pages/` – page classes with locators and actions (POM)
+- `test-data/` – test users and customer details
+- `tests/` – login and shopping test cases
 
 ## How to run
 1. Install Node.js

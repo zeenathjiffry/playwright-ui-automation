@@ -1,40 +1,39 @@
 const { test, expect } = require('@playwright/test');
+const { LoginPage } = require('../pages/LoginPage');
+const { InventoryPage } = require('../pages/InventoryPage');
+const users = require('../test-data/users.json');
 
 test.describe('SauceDemo Login', () => {
+  let loginPage;
 
   test.beforeEach(async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/');
+    loginPage = new LoginPage(page);
+    await loginPage.goto();
   });
 
   test('valid user can log in', async ({ page }) => {
-    await page.locator('[data-test="username"]').fill('standard_user');
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    await page.locator('[data-test="login-button"]').click();
+    const inventoryPage = new InventoryPage(page);
+    await loginPage.login(users.validUser.username, users.validUser.password);
 
     await expect(page).toHaveURL(/inventory/);
-    await expect(page.locator('.title')).toHaveText('Products');
+    await expect(inventoryPage.title).toHaveText('Products');
   });
 
-  test('wrong password shows an error', async ({ page }) => {
-    await page.locator('[data-test="username"]').fill('standard_user');
-    await page.locator('[data-test="password"]').fill('wrong_password');
-    await page.locator('[data-test="login-button"]').click();
+  test('wrong password shows an error', async () => {
+    await loginPage.login(users.wrongPassword.username, users.wrongPassword.password);
 
-    await expect(page.locator('[data-test="error"]')).toContainText('do not match');
+    await expect(loginPage.errorMessage).toContainText('do not match');
   });
 
-  test('locked out user cannot log in', async ({ page }) => {
-    await page.locator('[data-test="username"]').fill('locked_out_user');
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    await page.locator('[data-test="login-button"]').click();
+  test('locked out user cannot log in', async () => {
+    await loginPage.login(users.lockedUser.username, users.lockedUser.password);
 
-    await expect(page.locator('[data-test="error"]')).toContainText('locked out');
+    await expect(loginPage.errorMessage).toContainText('locked out');
   });
 
-  test('empty username shows an error', async ({ page }) => {
-    await page.locator('[data-test="login-button"]').click();
+  test('empty username shows an error', async () => {
+    await loginPage.login('', '');
 
-    await expect(page.locator('[data-test="error"]')).toContainText('Username is required');
+    await expect(loginPage.errorMessage).toContainText('Username is required');
   });
-
 });
