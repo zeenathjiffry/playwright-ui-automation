@@ -3,10 +3,18 @@
 Automated UI tests for the SauceDemo e-commerce website using Playwright and JavaScript.
 
 ## What is tested
-- Login with a valid user
-- Login with a wrong password (error message shown)
-- Login with a locked-out user (error message shown)
-- Login with an empty username (error message shown)
+**Login**
+- Valid user logs in successfully
+- Wrong password shows an error
+- Locked-out user cannot log in
+- Empty username shows an error
+
+**Shopping**
+- Add a product to the cart
+- Remove a product from the cart
+- Sort products by price (low to high)
+- Complete checkout successfully
+- Checkout with empty fields shows an error
 
 ## Tools used
 - Playwright
